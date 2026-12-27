@@ -1,0 +1,153 @@
+{
+  "name": "Califnco Water Purifier - AI Instagram Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "0 10 * * *" }]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [180, 300]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": "={{$env.GOOGLE_SHEET_ID}}",
+        "sheetName": "Campaigns",
+        "filters": {
+          "conditions": [{ "lookupColumn": "status", "lookupValue": "PENDING" }]
+        }
+      },
+      "id": "sheets-read",
+      "name": "Read Pending Products (Google Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [400, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{$env.OPENAI_API_KEY}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-4o-mini', messages: [{ role: 'system', content: 'Write an engaging Instagram caption with 5 relevant hashtags for a water purifier product.' }, { role: 'user', content: `Product: ${$json.product_name}. Features: ${$json.key_features}. Price: ₹${$json.retail_price}.` }] }) }}"
+      },
+      "id": "ai-caption",
+      "name": "Generate AI Caption",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [640, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.cloudinary.com/v1_1/{{$env.CLOUDINARY_CLOUD_NAME}}/image/upload",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ file: $('Read Pending Products (Google Sheets)').item.json.image_url, upload_preset: $env.CLOUDINARY_UPLOAD_PRESET }) }}"
+      },
+      "id": "cloudinary-upload",
+      "name": "Upload/Optimize Image (Cloudinary)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [880, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{$env.IG_USER_ID}}/media",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ image_url: $json.secure_url, caption: $('Generate AI Caption').item.json.choices[0].message.content, access_token: $env.IG_ACCESS_TOKEN }) }}"
+      },
+      "id": "ig-create-container",
+      "name": "Instagram Create Media Container",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1120, 300],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{$env.IG_USER_ID}}/media_publish",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ creation_id: $json.id, access_token: $env.IG_ACCESS_TOKEN }) }}"
+      },
+      "id": "ig-publish",
+      "name": "Instagram Publish Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1360, 240],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": "={{$env.GOOGLE_SHEET_ID}}",
+        "sheetName": "Campaigns",
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "product_name": "={{$('Read Pending Products (Google Sheets)').item.json.product_name}}",
+            "status": "PUBLISHED",
+            "caption": "={{$('Generate AI Caption').item.json.choices[0].message.content}}",
+            "instagram_post_id": "={{$json.id}}",
+            "published_at": "={{$now.toISO()}}"
+          }
+        }
+      },
+      "id": "sheets-update-success",
+      "name": "Mark PUBLISHED in Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1600, 200]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": "={{$env.GOOGLE_SHEET_ID}}",
+        "sheetName": "Campaigns",
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "product_name": "={{$('Read Pending Products (Google Sheets)').item.json.product_name}}",
+            "status": "ERROR",
+            "error_message": "={{$json.error?.message || 'Instagram publish failed'}}"
+          }
+        }
+      },
+      "id": "sheets-log-error",
+      "name": "Log Error in Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1600, 420]
+    }
+  ],
+  "connections": {
+    "Daily Schedule Trigger": { "main": [[{ "node": "Read Pending Products (Google Sheets)", "type": "main", "index": 0 }]] },
+    "Read Pending Products (Google Sheets)": { "main": [[{ "node": "Generate AI Caption", "type": "main", "index": 0 }]] },
+    "Generate AI Caption": { "main": [[{ "node": "Upload/Optimize Image (Cloudinary)", "type": "main", "index": 0 }]] },
+    "Upload/Optimize Image (Cloudinary)": { "main": [[{ "node": "Instagram Create Media Container", "type": "main", "index": 0 }]] },
+    "Instagram Create Media Container": {
+      "main": [[{ "node": "Instagram Publish Post", "type": "main", "index": 0 }]],
+      "error": [[{ "node": "Log Error in Google Sheets", "type": "main", "index": 0 }]]
+    },
+    "Instagram Publish Post": {
+      "main": [[{ "node": "Mark PUBLISHED in Google Sheets", "type": "main", "index": 0 }]],
+      "error": [[{ "node": "Log Error in Google Sheets", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

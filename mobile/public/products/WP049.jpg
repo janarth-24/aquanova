@@ -1,0 +1,51 @@
+﻿name,categoryId,description,retailPrice,wholesalePrice,minBulkQuantity,stock,imageUrl
+Califnco AquaPure RO 7-Stage,cat_ro,7-stage reverse osmosis purifier for household drinking water.,12499,8999,2,25,WP001.jpg
+Califnco AquaPure RO+UV 8-Stage,cat_ro_uv,8-stage RO and UV purification for multi-stage water treatment.,14999,10999,2,20,WP002.jpg
+Califnco Smart RO+UV+UF,cat_ro_uv_uf,"Smart multi-stage purifier with RO, UV and UF purification.",16999,12499,2,18,WP003.jpg
+Califnco Compact RO 6-Stage,cat_ro,Compact 6-stage RO purifier for small kitchens.,10999,7999,2,22,WP004.jpg
+Califnco Grand RO+UV Copper,cat_ro_uv,RO and UV purifier with copper-mineral feature.,18999,13999,2,15,WP005.jpg
+Califnco Alkaline RO+UV,cat_ro_uv,RO+UV purifier with alkaline mineral enhancement.,17999,13299,2,14,WP006.jpg
+Califnco Mineral RO 7-Stage,cat_ro,7-stage RO purifier with mineral enhancement.,13999,10299,2,20,WP007.jpg
+Califnco UV Shield 5L,cat_uv,UV-based purifier with 5-litre storage capacity.,6999,4999,2,24,WP008.jpg
+Califnco UV Shield 8L,cat_uv,UV-based purifier with 8-litre storage capacity.,7999,5799,2,20,WP009.jpg
+Califnco UF Gravity 10L,cat_uf,Electricity-free UF gravity purifier with 10-litre capacity.,2999,2099,3,30,WP010.jpg
+Califnco UF Wall Mount,cat_uf,Wall-mounted ultrafiltration purifier for household use.,4499,3199,2,22,WP011.jpg
+Califnco RO Classic 8L,cat_ro,Domestic RO purifier with 8-litre storage tank.,9999,7299,2,25,WP012.jpg
+Califnco RO Premium 10L,cat_ro,Premium RO purifier with 10-litre storage tank.,13499,9899,2,18,WP013.jpg
+Califnco RO+UV Wall Mount,cat_ro_uv,Wall-mounted RO and UV purifier for home kitchens.,15499,11499,2,18,WP014.jpg
+Califnco RO+UF 7-Stage,cat_ro_uf,Seven-stage purifier combining RO and UF filtration.,12999,9499,2,20,WP015.jpg
+Califnco RO+UV+Copper Max,cat_ro_uv,RO+UV purifier with copper feature and large storage.,19999,14999,2,12,WP016.jpg
+Califnco Commercial RO 25L,cat_commercial,Commercial RO purification unit with 25-litre storage.,28999,22499,1,8,WP017.jpg
+Califnco Commercial RO 50L,cat_commercial,Commercial RO unit designed for offices and small businesses.,42999,33999,1,6,WP018.jpg
+Califnco Industrial RO 100 LPH,cat_commercial,Industrial reverse osmosis system rated at 100 litres per hour.,69999,55999,1,4,WP019.jpg
+Califnco Office RO+UV 20L,cat_commercial,High-capacity RO+UV purifier for office use.,24999,19499,1,8,WP020.jpg
+Califnco Tabletop RO,cat_ro,Space-saving tabletop reverse osmosis purifier.,11999,8799,2,16,WP021.jpg
+Califnco Stainless Steel RO,cat_ro,Domestic RO purifier with stainless-steel storage tank.,18499,13799,2,10,WP022.jpg
+Califnco Hot & Normal RO,cat_ro,RO purifier with hot and normal water dispensing modes.,21999,16499,1,8,WP023.jpg
+Califnco Ambient Water RO,cat_ro,Domestic RO purifier dispensing ambient-temperature water.,11499,8399,2,20,WP024.jpg
+Califnco Smart Display RO,cat_ro,RO purifier with digital status display and filter alerts.,17499,12999,2,12,WP025.jpg
+Califnco 75 GPD RO Membrane,cat_spare,Replacement 75 GPD RO membrane for compatible purifiers.,1899,1299,5,40,WP026.jpg
+Califnco 100 GPD RO Membrane,cat_spare,Replacement 100 GPD RO membrane for compatible purifiers.,2399,1699,5,35,WP027.jpg
+Califnco Sediment Filter 10-inch,cat_spare,"Replacement sediment pre-filter cartridge, 10-inch.",299,179,10,100,WP028.jpg
+Califnco Pre-Carbon Filter 10-inch,cat_spare,"Replacement pre-carbon filter cartridge, 10-inch.",399,249,10,90,WP029.jpg
+Califnco Post-Carbon Filter,cat_spare,Replacement post-carbon polishing filter.,499,319,10,80,WP030.jpg
+Califnco UF Filter Cartridge,cat_spare,Replacement UF membrane cartridge for compatible models.,799,549,5,60,WP031.jpg
+Califnco UV Lamp 11W,cat_spare,Replacement 11W UV lamp for compatible purifier models.,699,449,5,50,WP032.jpg
+Califnco UV Chamber Assembly,cat_spare,Replacement UV chamber assembly for compatible purifiers.,1499,999,3,25,WP033.jpg
+Califnco RO Booster Pump 24V,cat_spare,24V booster pump for compatible domestic RO systems.,1899,1299,3,30,WP034.jpg
+Califnco SMPS Adapter 24V,cat_spare,24V power supply adapter for compatible purifier models.,899,599,5,40,WP035.jpg
+Califnco Flow Restrictor 300 ml,cat_spare,300 ml flow restrictor for compatible RO systems.,199,119,10,100,WP036.jpg
+Califnco Auto Shut-Off Valve,cat_spare,Automatic shut-off valve replacement component.,349,229,10,80,WP037.jpg
+Califnco Solenoid Valve 24V,cat_spare,24V solenoid valve for compatible water purifiers.,599,399,5,50,WP038.jpg
+Califnco TDS Controller,cat_spare,TDS adjustment controller for compatible RO systems.,499,329,5,45,WP039.jpg
+Califnco Faucet Tap,cat_spare,Replacement purifier dispensing faucet tap.,299,189,10,100,WP040.jpg
+Califnco 3-Way Connector Kit,cat_spare,Three-way connector fitting kit for purifier tubing.,249,149,10,100,WP041.jpg
+Califnco 1/4-inch Tubing 5m,cat_spare,Five-metre food-grade tubing for compatible purifier systems.,399,259,5,60,WP042.jpg
+Califnco Filter Housing 10-inch,cat_spare,10-inch replacement filter housing with compatible fittings.,699,469,5,40,WP043.jpg
+Califnco Storage Tank 8L,cat_spare,Replacement 8-litre storage tank for domestic RO systems.,1899,1399,2,15,WP044.jpg
+Califnco Storage Tank 12L,cat_spare,Replacement 12-litre storage tank for domestic RO systems.,2499,1849,2,12,WP045.jpg
+Califnco Installation Kit,cat_accessory,Installation accessory kit with standard fittings and tubing.,799,499,5,35,WP046.jpg
+Califnco Pre-Filter Housing Set,cat_accessory,External pre-filter housing set for compatible purifier systems.,999,649,3,25,WP047.jpg
+Califnco Water Level Float Valve,cat_spare,Replacement float valve for compatible purifier storage tanks.,399,249,5,40,WP048.jpg
+Califnco Filter Set 3-in-1,cat_spare,Three-piece replacement filter set for compatible purifier models.,1299,899,3,30,WP049.jpg
+Califnco Annual Service Filter Kit,cat_accessory,Annual maintenance filter kit; confirm compatibility before sale.,2199,1599,2,20,WP050.jpg
