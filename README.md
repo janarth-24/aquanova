@@ -44,6 +44,15 @@ cd mobile && npx tsc --noEmit
 - **Server-Side Pricing & Stock:** `createOrder` Cloud Function calculates retail/wholesale prices, 18% GST, delivery fees, and deducts stock inside an atomic Firestore transaction.
 - **Razorpay HMAC Verification:** `verifyRazorpayPayment` verifies cryptographic signatures using `RAZORPAY_KEY_SECRET` on the server only.
 
+## Output Screenshots
+
+### Admin Web Panel (Dashboard & Analytics)
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
+### Customer & Dealer Mobile App (Home & Catalog)
+![Mobile Home](docs/screenshots/mobile-home.png)
+![Mobile Catalog](docs/screenshots/mobile-catalog.png)
+
 ## Deployment
 - **Admin Panel (Vercel):** `cd admin && vercel --prod` (configured with `admin/vercel.json`).
 - **Backend (Firebase):** `cd backend && firebase deploy --only firestore,functions`.
